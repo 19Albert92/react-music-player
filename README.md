@@ -151,6 +151,5 @@ MIT
 
 ---
 
-## Автор Albert Zinnurov
-Your Name  
-https://github.com/username
+## Автор Albert Zinnurov  
+[https://github.com/19Albert92](https://github.com/19Albert92)
