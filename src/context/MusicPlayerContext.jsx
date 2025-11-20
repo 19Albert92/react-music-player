@@ -1,4 +1,4 @@
-import {createContext, useState} from "react";
+import {createContext, useEffect, useState} from "react";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const MusicPlayerContext = createContext();
@@ -69,6 +69,24 @@ export const MusicPlayerProvider = ({ children }) => {
     const [duration, setDuration] = useState(0);
     const [isPlaying, setIsPlaying] = useState(false);
     const [volume, setVolume] = useState(1);
+    const [playlists, setPlaylists] = useState([]);
+
+    useEffect(() => {
+        const savedPlaylists = localStorage.getItem("plist");
+        if (savedPlaylists) {
+            const playlists = JSON.parse(savedPlaylists);
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setPlaylists(playlists);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (playlists.length > 0) {
+            localStorage.setItem("plist", JSON.stringify(playlists));
+        } else {
+            localStorage.removeItem("plist");
+        }
+    }, [playlists]);
 
     const handlePlaySong = (song, index) => {
         setCurrentTrack(song);
@@ -76,21 +94,67 @@ export const MusicPlayerProvider = ({ children }) => {
         setIsPlaying(false);
     };
 
-    const nextTrack = () => {
+    const plistNextTrack = () => {
+
+        const currentPlaylist = playlists.find(pl => pl.id === currentTrack?.in_plist);
+
+        if (currentPlaylist) {
+
+            setCurrentTrackIndex((prev) => {
+                const nextIndex = (prev + 1) % currentPlaylist.songs.length;
+                setCurrentTrack(currentPlaylist.songs[nextIndex]);
+                return nextIndex;
+            });
+        } else {
+            allNextTrack();
+        }
+    }
+    const allNextTrack = () => {
         setCurrentTrackIndex((prev) => {
             const nextIndex = (prev + 1) % allSongs.length;
             setCurrentTrack(allSongs[nextIndex]);
             return nextIndex;
         });
+    }
+
+    const nextTrack = () => {
+        if (currentTrack?.in_plist) {
+            plistNextTrack();
+        } else {
+            allNextTrack();
+        }
         setIsPlaying(false);
     };
 
-    const prevTrack = () => {
+    const plistPrevTrack = () => {
+
+        const currentPlaylist = playlists.find(pl => pl.id === currentTrack?.in_plist);
+
+        if (currentPlaylist) {
+
+            setCurrentTrackIndex((prev) => {
+                const nextIndex = prev === 0 ? currentPlaylist.songs.length - 1 : prev - 1;
+                setCurrentTrack(currentPlaylist.songs[nextIndex]);
+                return nextIndex;
+            });
+        } else {
+            allNextTrack();
+        }
+    }
+    const allPrevTrack = () => {
         setCurrentTrackIndex((prev) => {
             const nextIndex = prev === 0 ? allSongs.length - 1 : prev - 1;
             setCurrentTrack(allSongs[nextIndex]);
             return nextIndex;
         });
+    }
+
+    const prevTrack = () => {
+        if (currentTrack?.in_plist) {
+            plistPrevTrack();
+        } else {
+            allPrevTrack();
+        }
         setIsPlaying(false);
     };
 
@@ -101,6 +165,34 @@ export const MusicPlayerProvider = ({ children }) => {
         const seconds = Math.floor(time % 60);
 
         return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+    };
+
+    const createPlaylist = (name) => {
+        const newPlaylist = {
+            id: Date.now(),
+            name,
+            songs: [],
+        };
+
+        setPlaylists((prev) => [...prev, newPlaylist]);
+    };
+
+    const deletePlaylist = (playlistId) => {
+        setPlaylists((prev) =>
+            prev.filter((playlist) => playlist.id !== playlistId)
+        );
+    };
+
+    const addSongToPlaylist = (playlistId, song) => {
+        setPlaylists((prev) =>
+            prev.map((playlist) => {
+                if (playlist.id === playlistId) {
+                    return { ...playlist, songs: [...playlist.songs, song] };
+                } else {
+                    return playlist;
+                }
+            })
+        );
     };
 
     const play = () => setIsPlaying(true);
@@ -125,7 +217,11 @@ export const MusicPlayerProvider = ({ children }) => {
                 isPlaying,
                 volume,
                 setVolume,
+                createPlaylist,
+                playlists,
+                addSongToPlaylist,
                 setCurrentTrack,
+                deletePlaylist,
             }}
         >
             {children}

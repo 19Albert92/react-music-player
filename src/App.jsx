@@ -5,6 +5,7 @@ import { AllSongs } from "./components/AllSongs";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Navbar } from "./components/Navbar";
 import {MusicPlayerProvider} from "./context/MusicPlayerContext.jsx";
+import {Playlist} from "./components/Playlist.jsx";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
               <div className="content-section">
                 <Routes>
                   <Route path="/" element={<AllSongs />} />
+                  <Route path="/playlists" element={<Playlist />} />
                 </Routes>
               </div>
             </main>
