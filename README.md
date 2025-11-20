@@ -1,16 +1,156 @@
-# React + Vite
+# 🎵 Music Player — React Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Интерактивный музыкальный плеер с поддержкой плейлистов, созданный на React.  
+Приложение позволяет воспроизводить треки, создавать плейлисты, управлять воспроизведением и хранить данные в localStorage.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Функциональные возможности
 
-## React Compiler
+### 🎧 Музыкальный плеер
+- Воспроизведение / пауза  
+- Следующий / предыдущий трек  
+- Автоматический переход к следующему треку  
+- Перемотка (progress bar)  
+- Регулировка громкости  
+- Отображение:
+  - текущего времени  
+  - длительности  
+  - названия и артиста  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+### 📚 Плейлисты
+- Создание новых плейлистов  
+- Удаление плейлистов  
+- Добавление треков в плейлист  
+- Поиск треков по названию и исполнителю  
+- Исключение уже добавленных треков  
+- Выпадающий поиск с подсказками  
+- Воспроизведение треков внутри плейлиста  
+- Сохранение плейлистов в localStorage  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+### 🎵 Все треки
+- Список всех доступных композиций  
+- Выделение активного трека  
+- Быстрое воспроизведение по клику  
+
+---
+
+### 🧭 Навигация
+- “All Songs” (/)  
+- “Playlists” (/playlists)  
+- Подсветка активного маршрута  
+
+---
+
+## 🛠️ Стек технологий
+- React  
+- React Router  
+- Context API  
+- HTMLAudioElement  
+- localStorage  
+
+---
+
+## 📁 Структура проекта
+
+```
+src/
+│─ components/
+│   ├─ MusicPlayer.jsx
+│   ├─ Playlist.jsx
+│   ├─ AllSongs.jsx
+│   ├─ Navbar.jsx
+│
+│─ context/
+│   └─ MusicPlayerContext.jsx
+│
+│─ songs/
+│   └─ *.wav
+│
+└─ App.jsx
+```
+
+---
+
+## ⚙️ Установка и запуск
+
+```bash
+git clone https://github.com/username/music-player.git
+cd music-player
+
+npm install
+npm start
+```
+
+Приложение откроется на http://localhost:3000
+
+---
+
+## 📦 Сборка
+
+```bash
+npm run build
+```
+
+Готовые файлы будут в папке `/build`.
+
+---
+
+## 🗂️ Структура данных
+
+### Трек:
+```json
+{
+  "id": 1,
+  "title": "Keep You Away",
+  "artist": "EchoBR",
+  "url": "/songs/Keep You Away.wav",
+  "duration": "4:32"
+}
+```
+
+### Плейлист:
+```json
+{
+  "id": 1730993093,
+  "name": "My Playlist",
+  "songs": [ ... ]
+}
+```
+
+---
+
+## 💾 LocalStorage
+
+Плейлисты хранятся под ключом:
+
+```
+plist
+```
+
+Если плейлистов нет — ключ удаляется.
+
+---
+
+## 📈 Возможные улучшения
+- Shuffle  
+- Repeat  
+- Drag & Drop порядок треков  
+- Обложки альбомов  
+- Тёмная тема  
+- Загрузка пользовательских треков  
+
+---
+
+## 📝 Лицензия
+MIT
+
+---
+
+## Автор Albert Zinnurov
+Your Name  
+https://github.com/username
